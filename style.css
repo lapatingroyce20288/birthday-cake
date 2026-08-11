@@ -1,0 +1,403 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #c20909;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: #e31818;
+}
+
+h1 {
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 34px;
+    font-weight: bold;
+
+    background: #cb1e1e;
+}
+
+.birthday-area {
+    min-height: calc(100vh - 120px);
+
+    background: #f187aa;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.cake-container {
+    position: relative;
+
+    width: 320px;
+    height: 260px;
+
+    margin-top: 30px;
+}
+
+/* =========================
+   CAKE
+========================= */
+
+.cake {
+    position: absolute;
+
+    left: 50%;
+    bottom: 55px;
+
+    transform: translateX(-50%);
+
+    width: 230px;
+    height: 110px;
+
+    border-radius: 10px 10px 5px 5px;
+
+    overflow: visible;
+}
+
+/* Cake layers */
+
+.cake-layer {
+    position: absolute;
+
+    left: 0;
+
+    width: 230px;
+    height: 32px;
+
+    background: #9b665a;
+
+    border-radius: 5px;
+
+    box-shadow:
+        inset 0 5px rgba(255,255,255,0.08),
+        inset 0 -5px rgba(0,0,0,0.08);
+}
+
+.layer-top {
+    top: 0;
+}
+
+.layer-middle {
+    top: 32px;
+
+    background: #a96e60;
+}
+
+.layer-bottom {
+    top: 64px;
+
+    background: #9b6256;
+}
+
+/* Chocolate filling */
+
+.cake-layer::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: -3px;
+
+    height: 6px;
+
+    background: #77483f;
+
+    border-radius: 5px;
+}
+
+/* =========================
+   ICING
+========================= */
+
+.icing {
+    position: absolute;
+
+    z-index: 5;
+
+    left: -2px;
+    top: -12px;
+
+    width: 234px;
+    height: 32px;
+
+    background: #fffdf0;
+
+    border-radius: 14px 14px 7px 7px;
+
+    box-shadow: 0 2px 2px rgba(0,0,0,0.08);
+}
+
+/* Dripping icing */
+
+.icing::before {
+    content: "";
+
+    position: absolute;
+
+    left: 35px;
+    top: 15px;
+
+    width: 12px;
+    height: 52px;
+
+    background: #fffdf0;
+
+    border-radius: 0 0 8px 8px;
+}
+
+.icing::after {
+    content: "";
+
+    position: absolute;
+
+    right: 35px;
+    top: 15px;
+
+    width: 14px;
+    height: 40px;
+
+    background: #fffdf0;
+
+    border-radius: 0 0 9px 9px;
+}
+
+/* Additional icing drip */
+
+.cake::before {
+    content: "";
+
+    position: absolute;
+
+    z-index: 10;
+
+    left: 102px;
+    top: -8px;
+
+    width: 14px;
+    height: 30px;
+
+    background: #fffdf0;
+
+    border-radius: 0 0 10px 10px;
+}
+
+/* =========================
+   PLATE
+========================= */
+
+.plate {
+    position: absolute;
+
+    left: 50%;
+    bottom: 35px;
+
+    transform: translateX(-50%);
+
+    width: 270px;
+    height: 7px;
+
+    background: #fffdf0;
+
+    border-radius: 50%;
+}
+
+/* =========================
+   CANDLE
+========================= */
+
+.candle {
+    position: absolute;
+
+    z-index: 20;
+
+    left: 50%;
+    top: 25px;
+
+    transform: translateX(-50%);
+
+    width: 7px;
+    height: 55px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 7px,
+        #eeeeee 7px,
+        #eeeeee 11px
+    );
+
+    border-radius: 2px;
+}
+
+/* =========================
+   FLAME
+========================= */
+
+.flame {
+    position: absolute;
+
+    left: 50%;
+    top: -28px;
+
+    transform: translateX(-50%);
+
+    width: 12px;
+    height: 21px;
+
+    background: #ffd43b;
+
+    border-radius: 50% 50% 50% 50%;
+
+    box-shadow:
+        0 0 8px #ffd43b,
+        0 0 18px rgba(255, 200, 30, 0.7);
+
+    animation: flame 0.6s infinite alternate ease-in-out;
+}
+
+.flame::after {
+    content: "";
+
+    position: absolute;
+
+    left: 3px;
+    top: 4px;
+
+    width: 6px;
+    height: 12px;
+
+    background: #fff4a3;
+
+    border-radius: 50%;
+}
+
+@keyframes flame {
+
+    from {
+        transform: translateX(-50%) scale(1) rotate(-2deg);
+    }
+
+    to {
+        transform: translateX(-50%) scale(1.12) rotate(3deg);
+    }
+
+}
+
+/* =========================
+   BIRTHDAY MESSAGE
+========================= */
+
+.message {
+    margin-top: 30px;
+
+    text-align: center;
+
+    color: #a65e67;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    font-size: 30px;
+}
+
+.message span {
+    display: block;
+
+    margin-top: 15px;
+
+    font-size: 24px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+.cake-container {
+    animation: cakeAppear 2s ease-out forwards;
+}
+
+@keyframes cakeAppear {
+
+    0% {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.message {
+    opacity: 0;
+
+    animation: messageAppear 2s ease-out 1.5s forwards;
+}
+
+@keyframes messageAppear {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    h1 {
+        height: 90px;
+        font-size: 27px;
+    }
+
+    .birthday-area {
+        min-height: calc(100vh - 90px);
+    }
+
+    .cake-container {
+        transform: scale(0.85);
+    }
+
+    .message {
+        margin-top: 10px;
+        font-size: 27px;
+    }
+
+    .message span {
+        font-size: 22px;
+    }
+
+}
